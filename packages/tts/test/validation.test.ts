@@ -1,3 +1,5 @@
+import { resolve } from "node:path";
+
 import { describe, expect, it } from "vitest";
 
 import { normalizeTtsInput } from "../src/client";
@@ -30,14 +32,14 @@ function keepsProvidedOptionsAndNormalizesPaths() {
     voiceId: "tide",
     format: "pcm",
     filterMarkdown: false,
-    outputPath: "/workspace/out/speech.pcm",
+    outputPath: resolve("/workspace", "out/speech.pcm"),
   });
   expect(normalizeTtsInput({ text: "Hi", output_path: "/tmp/audio.wav" }, "/workspace")).toEqual({
     text: "Hi",
     voiceId: "stella",
     format: "wav",
     filterMarkdown: true,
-    outputPath: "/tmp/audio.wav",
+    outputPath: resolve("/workspace", "/tmp/audio.wav"),
   });
 }
 

@@ -1,3 +1,5 @@
+import { join } from "node:path";
+
 import { DEEPSEEK_PROVIDER_ID, type DeepSeekFetch } from "@pi-dstools/deepseek";
 import { describe, expect, it, vi } from "vitest";
 
@@ -44,10 +46,11 @@ async function usesDefaultRuntimeForSuccessfulCall() {
       makeTtsContext(registry, process.cwd()),
     );
     expect(result.isError).not.toBe(true);
-    expect(firstText(result)).toContain("Audio: /tmp/pi-dstools/tts/uuid/speech.wav");
+    const expectedPath = join("/tmp", "pi-dstools", "tts", "uuid", "speech.wav");
+    expect(firstText(result)).toContain(`Audio: ${expectedPath}`);
     expect(result.structuredContent).toEqual(
       makeTtsResponse({
-        path: "/tmp/pi-dstools/tts/uuid/speech.wav",
+        path: expectedPath,
         textLength: 5,
       }),
     );

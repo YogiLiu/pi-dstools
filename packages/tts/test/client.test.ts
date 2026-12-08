@@ -189,8 +189,10 @@ async function usesTempFileWhenNoOutputPath() {
     tmpdir: () => "/tmp",
     uuid: () => "uuid",
   });
-  expect(response.path).toBe("/tmp/pi-dstools/tts/uuid/speech.wav");
-  expect(fake.mkdir).toHaveBeenCalledWith("/tmp/pi-dstools/tts/uuid", { recursive: true });
+  expect(response.path).toBe(join("/tmp", "pi-dstools", "tts", "uuid", "speech.wav"));
+  expect(fake.mkdir).toHaveBeenCalledWith(join("/tmp", "pi-dstools", "tts", "uuid"), {
+    recursive: true,
+  });
 }
 
 async function namesPcmTempFilesWithTheirFormat() {
@@ -201,7 +203,7 @@ async function namesPcmTempFilesWithTheirFormat() {
     tmpdir: () => "/tmp",
     uuid: () => "uuid",
   });
-  expect(response.path).toBe("/tmp/pi-dstools/tts/uuid/speech.pcm");
+  expect(response.path).toBe(join("/tmp", "pi-dstools", "tts", "uuid", "speech.pcm"));
   expect(response.filename).toBe("speech.pcm");
 }
 
