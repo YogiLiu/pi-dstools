@@ -2,6 +2,6 @@
   "packages": [
     "npm:@juicesharp/rpiv-ask-user-question",
     "npm:@plannotator/pi-extension",
-    "npm:@pi-dstools/web"
+    "npm:@pi-dstools/full"
   ]
 }
