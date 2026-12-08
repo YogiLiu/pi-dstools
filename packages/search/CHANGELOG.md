@@ -1,5 +1,12 @@
 # @pi-dstools/search
 
+## 0.1.4
+
+### Patch Changes
+
+- Updated dependencies [[`3087c78`](https://github.com/YogiLiu/pi-dstools/commit/3087c78087861fbbc61b486898c8c327474f01e9)]:
+  - @pi-dstools/deepseek@0.3.0
+
 ## 0.1.3
 
 ### Patch Changes
