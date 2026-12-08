@@ -3,14 +3,19 @@ import type { File } from "node:buffer";
 import {
   DEEPSEEK_OCR_URL,
   DEEPSEEK_SEARCH_URL,
+  DEEPSEEK_TTS_URL,
+  DeepSeekToolError,
+  postDeepSeekBinary,
   postDeepSeekFormData,
   postDeepSeekJson,
   type DeepSeekFetch,
+  type HttpResponse,
   type RetryEvent,
 } from "../src/index";
 import { describe, expect, it, vi } from "vitest";
 
 import {
+  binaryResponse,
   fetchInit,
   fetchOnce,
   fetchSequence,
@@ -24,7 +29,7 @@ import {
   rejectedSync,
   requestBody,
 } from "./fixtures";
-import { baseFormOptions, baseOptions } from "./http-helpers";
+import { baseBinaryOptions, baseFormOptions, baseOptions } from "./http-helpers";
 
 function rejectsMissingApiKey() {
   const error = rejectedSync(() => {
@@ -111,6 +116,50 @@ async function usesGlobalFetchWhenNoImplementationIsInjected() {
   }
 }
 
+async function rejectsMissingApiKeyForBinary() {
+  const error = await rejectedError(postDeepSeekBinary({ ...baseBinaryOptions(), apiKey: "" }));
+  expect(error).toMatchObject({ kind: "auth", message: "Missing DeepSeek API key." });
+}
+
+async function postsBinaryJsonWithBearerAuthAndConsumesResponse() {
+  const response = binaryResponse();
+  const fetchImpl = fetchOnce(response);
+  const consume = vi.fn<(response: HttpResponse) => Promise<void>>(() => Promise.resolve());
+  await expect(
+    postDeepSeekBinary({ ...baseBinaryOptions(consume), fetchImpl }),
+  ).resolves.toBeUndefined();
+  const [url, rawInit] = firstCall(fetchImpl);
+  const init = fetchInit(rawInit);
+  expect(url).toBe(DEEPSEEK_TTS_URL);
+  expect(init.method).toBe("POST");
+  expect(init.headers).toEqual({
+    Authorization: "Bearer key",
+    "Content-Type": "application/json",
+  });
+  expect(requestBody(init)).toEqual({ text: "Hello" });
+  expect(consume).toHaveBeenCalledWith(response);
+}
+
+async function mapsBinaryConsumerFailures() {
+  const toolError = new DeepSeekToolError("truncated audio", "response");
+  const preserved = await rejectedError(
+    postDeepSeekBinary({
+      ...baseBinaryOptions(() => Promise.reject(toolError)),
+      fetchImpl: fetchOnce(binaryResponse()),
+    }),
+  );
+  expect(preserved).toBe(toolError);
+
+  const networkError = await rejectedError(
+    postDeepSeekBinary({
+      ...baseBinaryOptions(() => Promise.reject(new Error("stream broke"))),
+      fetchImpl: fetchOnce(binaryResponse()),
+    }),
+  );
+  expect(networkError).toMatchObject({ kind: "network" });
+  expect(messageOf(networkError)).toContain("stream broke");
+}
+
 async function mapsParseNetworkAndAbortFailures() {
   const malformed = {
     ok: true,
@@ -167,4 +216,10 @@ describe("shared DeepSeek HTTP client", () => {
     usesGlobalFetchWhenNoImplementationIsInjected,
   );
   it("maps parse, network, and abort failures", mapsParseNetworkAndAbortFailures);
+  it("rejects a missing API key for binary requests", rejectsMissingApiKeyForBinary);
+  it(
+    "posts binary requests as JSON and consumes the response",
+    postsBinaryJsonWithBearerAuthAndConsumesResponse,
+  );
+  it("maps binary consumer failures", mapsBinaryConsumerFailures);
 });

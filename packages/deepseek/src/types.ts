@@ -1,4 +1,4 @@
-export type ToolApiName = "Search" | "Fetch" | "OCR";
+export type ToolApiName = "Search" | "Fetch" | "OCR" | "TTS";
 
 export type DeepSeekToolErrorKind =
   | "auth"
@@ -50,6 +50,7 @@ export interface HttpResponse {
   readonly status: number;
   readonly statusText: string;
   readonly headers?: HttpHeaders;
+  readonly body?: Readonly<ReadableStream<Uint8Array>> | null;
   readonly json: () => Promise<unknown>;
   readonly text: () => Promise<string>;
 }
@@ -105,6 +106,10 @@ export interface PostDeepSeekFormDataOptions extends Omit<
   "body" | "headers"
 > {
   readonly formData: Readonly<FormData>;
+}
+
+export interface PostDeepSeekBinaryOptions extends PostDeepSeekJsonOptions {
+  readonly consume: (response: HttpResponse) => Promise<void>;
 }
 
 export interface ContentFileSystem {

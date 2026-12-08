@@ -5,11 +5,16 @@ import type {
   DeepSeekRequestInit,
   HttpHeaders,
   HttpResponse,
+  PostDeepSeekBinaryOptions,
   PostDeepSeekFormDataOptions,
   PostDeepSeekJsonOptions,
   PostDeepSeekRequestOptions,
   ToolApiName,
 } from "./types";
+
+interface InternalPostDeepSeekRequestOptions extends PostDeepSeekRequestOptions {
+  readonly readResponse?: (response: HttpResponse, apiName: ToolApiName) => Promise<unknown>;
+}
 
 function abortError(): Error {
   const error = new Error("DeepSeek request was cancelled.");
@@ -144,7 +149,7 @@ function asClientError(
   );
 }
 
-function postDeepSeekRequest(options: PostDeepSeekRequestOptions): Promise<unknown> {
+function postDeepSeekRequest(options: InternalPostDeepSeekRequestOptions): Promise<unknown> {
   if (!options.apiKey) {
     throw new DeepSeekToolError("Missing DeepSeek API key.", "auth");
   }
@@ -176,7 +181,7 @@ function postDeepSeekRequest(options: PostDeepSeekRequestOptions): Promise<unkno
         }
         throw error;
       }
-      return await parseJsonPayload(response, options.apiName);
+      return await (options.readResponse ?? parseJsonPayload)(response, options.apiName);
     } catch (error) {
       throw asClientError(error, options.apiName, options.signal);
     }
@@ -200,5 +205,15 @@ export function postDeepSeekFormData(options: PostDeepSeekFormDataOptions): Prom
     ...requestOptions,
     body: formData,
     headers: {},
+  });
+}
+
+export async function postDeepSeekBinary(options: PostDeepSeekBinaryOptions): Promise<void> {
+  const { body, consume, ...requestOptions } = options;
+  await postDeepSeekRequest({
+    ...requestOptions,
+    body: JSON.stringify(body),
+    headers: { "Content-Type": "application/json" },
+    readResponse: (response) => consume(response),
   });
 }

@@ -1,4 +1,10 @@
-import { DEEPSEEK_OCR_URL, DEEPSEEK_SEARCH_URL, type HttpHeaders } from "../src/index";
+import {
+  DEEPSEEK_OCR_URL,
+  DEEPSEEK_SEARCH_URL,
+  DEEPSEEK_TTS_URL,
+  type HttpHeaders,
+  type HttpResponse,
+} from "../src/index";
 
 export function headers(values: Readonly<Record<string, string>>): HttpHeaders {
   return { get: (name) => values[name.toLowerCase()] ?? null };
@@ -22,5 +28,17 @@ export function baseFormOptions() {
     apiName: "OCR" as const,
     apiKey: "key",
     formData,
+  };
+}
+
+export function baseBinaryOptions(
+  consume: (response: HttpResponse) => Promise<void> = () => Promise.resolve(),
+) {
+  return {
+    endpoint: DEEPSEEK_TTS_URL,
+    apiName: "TTS" as const,
+    apiKey: "key",
+    body: { text: "Hello" },
+    consume,
   };
 }

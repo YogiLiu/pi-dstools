@@ -9,7 +9,8 @@
     "ocr",
     "pi-coding-agent",
     "pi-package",
-    "search"
+    "search",
+    "tts"
   ],
   "license": "BSD-3-Clause",
   "repository": {
@@ -39,7 +40,8 @@
   "dependencies": {
     "@pi-dstools/fetch": "workspace:*",
     "@pi-dstools/ocr": "workspace:*",
-    "@pi-dstools/search": "workspace:*"
+    "@pi-dstools/search": "workspace:*",
+    "@pi-dstools/tts": "workspace:*"
   },
   "devDependencies": {
     "@earendil-works/pi-coding-agent": "1.5.2",
@@ -56,7 +58,8 @@
     "extensions": [
       "./extensions/search/index.ts",
       "./extensions/fetch/index.ts",
-      "./extensions/ocr/index.ts"
+      "./extensions/ocr/index.ts",
+      "./extensions/tts/index.ts"
     ],
     "changelogPath": "./CHANGELOG.md"
   }

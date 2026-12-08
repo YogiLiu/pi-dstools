@@ -1,6 +1,8 @@
 import {
+  DeepSeekToolError,
   defaultSleep,
   isRetryableStatus,
+  postDeepSeekBinary,
   postDeepSeekJson,
   retryDelayMs,
   type HttpResponse,
@@ -10,6 +12,7 @@ import {
 import { describe, expect, it, vi } from "vitest";
 
 import {
+  binaryResponse,
   fetchOnce,
   fetchSequence,
   httpFailure,
@@ -18,7 +21,7 @@ import {
   messageOf,
   rejectedError,
 } from "./fixtures";
-import { baseOptions, headers } from "./http-helpers";
+import { baseBinaryOptions, baseOptions, headers } from "./http-helpers";
 
 function computesRetryableStatuses() {
   expect(
@@ -232,6 +235,44 @@ async function mapsSleepAbortWithActiveSignal() {
   expect(sleep).toHaveBeenCalledTimes(1);
 }
 
+async function retriesBinaryRequestsBeforeConsuming() {
+  const fetchImpl = fetchSequence([httpFailure({ status: 503 }), binaryResponse()]);
+  const onRetry = vi.fn<(event: RetryEvent) => void>();
+  const consume = vi.fn<(response: HttpResponse) => Promise<void>>(() => Promise.resolve());
+  await expect(
+    postDeepSeekBinary({
+      ...baseBinaryOptions(consume),
+      fetchImpl,
+      sleep: instantSleep(),
+      now: () => 0,
+      onRetry,
+    }),
+  ).resolves.toBeUndefined();
+  expect(fetchImpl).toHaveBeenCalledTimes(2);
+  expect(onRetry).toHaveBeenCalledWith({
+    attempt: 1,
+    maxRetries: 2,
+    status: 503,
+    delayMs: 500,
+  });
+  expect(consume).toHaveBeenCalledTimes(1);
+}
+
+async function doesNotRetryBinaryStreamFailures() {
+  const failure = new DeepSeekToolError("truncated audio", "response");
+  const fetchImpl = fetchSequence([binaryResponse(), binaryResponse()]);
+  const consume = vi.fn<(response: HttpResponse) => Promise<void>>(() => Promise.reject(failure));
+  const error = await rejectedError(
+    postDeepSeekBinary({
+      ...baseBinaryOptions(consume),
+      fetchImpl,
+      sleep: instantSleep(),
+    }),
+  );
+  expect(error).toBe(failure);
+  expect(fetchImpl).toHaveBeenCalledTimes(1);
+}
+
 describe("shared DeepSeek retry behavior", () => {
   it("computes retryable statuses", computesRetryableStatuses);
   it("parses Retry-After headers", parsesRetryAfterHeaders);
@@ -242,4 +283,6 @@ describe("shared DeepSeek retry behavior", () => {
   it("uses the default sleep and clock", usesDefaultSleepAndClock);
   it("handles default sleep timers and abort", defaultSleepHandlesTimersAndAbort);
   it("maps an active signal abort during sleep", mapsSleepAbortWithActiveSignal);
+  it("retries binary requests before consuming audio", retriesBinaryRequestsBeforeConsuming);
+  it("does not retry binary stream failures", doesNotRetryBinaryStreamFailures);
 });

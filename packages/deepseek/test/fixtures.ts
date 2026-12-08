@@ -36,6 +36,33 @@ export function jsonResponse(payload: unknown): HttpResponse {
   };
 }
 
+export interface BinaryResponseOptions {
+  readonly body?: Readonly<ReadableStream<Uint8Array>> | null;
+  readonly chunks?: readonly Uint8Array[];
+  readonly contentType?: string;
+  readonly headers?: Readonly<Record<string, string>>;
+  readonly textBody?: string;
+}
+
+// oxlint-disable-next-line typescript/prefer-readonly-parameter-types -- ReadableStream and Uint8Array are mutable Node host types
+export function binaryResponse(options: BinaryResponseOptions = {}): HttpResponse {
+  const chunks = options.chunks ?? [Uint8Array.of(1, 2, 3)];
+  const body = options.body === undefined ? ReadableStream.from(chunks) : options.body;
+  const responseHeaders = makeHeaders({
+    "content-type": options.contentType ?? "audio/wav",
+    ...options.headers,
+  });
+  return {
+    ok: true,
+    status: 200,
+    statusText: "OK",
+    ...(responseHeaders === undefined ? {} : { headers: responseHeaders }),
+    body,
+    json: () => Promise.resolve({}),
+    text: () => Promise.resolve(options.textBody ?? ""),
+  };
+}
+
 export function errorResponse(status: number, message: string): HttpResponse {
   return {
     ok: false,
