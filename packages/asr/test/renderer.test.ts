@@ -1,5 +1,6 @@
 import { join } from "node:path";
 
+import { markdownLinkText } from "@pi-dstools/deepseek";
 import { Markdown, setCapabilityOverrides, Text } from "@earendil-works/pi-tui";
 import { describe, expect, it } from "vitest";
 
@@ -27,7 +28,11 @@ function formatsFilenameMetadataPathsAndContent() {
     summary: "ignored",
   });
   expect(formatAsrForTui(details)).toBe(
-    ["A \\[bold\\] \\\\ speech.wav", "Duration: 0 ms | Request: asr-2", CONTENT_PATH].join("\n"),
+    [
+      "A \\[bold\\] \\\\ speech.wav",
+      "Duration: 0 ms | Request: asr-2",
+      markdownLinkText(CONTENT_PATH),
+    ].join("\n"),
   );
   expect(
     formatAsrForTui(makeDetails({ filename: "", requestId: "", durationMs: 0, summary: "" })),
