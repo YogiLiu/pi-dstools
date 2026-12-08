@@ -22,6 +22,7 @@ describe("Pi package manifest", () => {
   it("bundles every DeepSeek tool package", () => {
     expect(manifest.name).toBe("@pi-dstools/full");
     expect(Object.keys(manifest.dependencies).toSorted()).toEqual([
+      "@pi-dstools/asr",
       "@pi-dstools/fetch",
       "@pi-dstools/ocr",
       "@pi-dstools/search",
@@ -35,6 +36,7 @@ describe("Pi package manifest", () => {
       "./extensions/fetch/index.ts",
       "./extensions/ocr/index.ts",
       "./extensions/tts/index.ts",
+      "./extensions/asr/index.ts",
     ]);
     expect(manifest.pi.changelogPath).toBe("./CHANGELOG.md");
     for (const entry of manifest.pi.extensions) {

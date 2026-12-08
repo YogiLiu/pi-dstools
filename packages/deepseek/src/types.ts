@@ -1,4 +1,4 @@
-export type ToolApiName = "Search" | "Fetch" | "OCR" | "TTS";
+export type ToolApiName = "Search" | "Fetch" | "OCR" | "TTS" | "ASR";
 
 export type DeepSeekToolErrorKind =
   | "auth"

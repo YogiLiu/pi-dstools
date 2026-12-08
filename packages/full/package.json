@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "description": "All DeepSeek API tools for Pi coding agent",
   "keywords": [
+    "asr",
     "deepseek",
     "fetch",
     "full",
@@ -38,6 +39,7 @@
     "pack:dry-run": "pnpm pack --dry-run"
   },
   "dependencies": {
+    "@pi-dstools/asr": "workspace:*",
     "@pi-dstools/fetch": "workspace:*",
     "@pi-dstools/ocr": "workspace:*",
     "@pi-dstools/search": "workspace:*",
@@ -59,7 +61,8 @@
       "./extensions/search/index.ts",
       "./extensions/fetch/index.ts",
       "./extensions/ocr/index.ts",
-      "./extensions/tts/index.ts"
+      "./extensions/tts/index.ts",
+      "./extensions/asr/index.ts"
     ],
     "changelogPath": "./CHANGELOG.md"
   }

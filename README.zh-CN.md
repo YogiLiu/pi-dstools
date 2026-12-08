@@ -28,6 +28,7 @@ _由 DeepSeek 驱动的 Pi 扩展_
 | [`@pi-dstools/fetch`](packages/fetch/README.md)   | 读取 HTTP 或 HTTPS 页面的内容  |
 | [`@pi-dstools/ocr`](packages/ocr/README.md)       | 识别本地文档与图片中的文字     |
 | [`@pi-dstools/tts`](packages/tts/README.md)       | 将文字合成为语音音频           |
+| [`@pi-dstools/asr`](packages/asr/README.md)       | 将本地音频文件转写为文字       |
 
 ## 环境要求
 
@@ -48,6 +49,7 @@ pi install npm:@pi-dstools/search
 pi install npm:@pi-dstools/fetch
 pi install npm:@pi-dstools/ocr
 pi install npm:@pi-dstools/tts
+pi install npm:@pi-dstools/asr
 ```
 
 从本地仓库检出安装的方法见各软件包的 README。
@@ -61,6 +63,7 @@ pi install npm:@pi-dstools/tts
 帮我总结这个页面：https://example.com/docs/getting-started
 用 OCR 提取 ./report.pdf 中的文字。
 把这段话朗读出来并保存为 speech.wav。
+把 ./speech.wav 转写为文字。
 ```
 
 当前可用的工具：
@@ -69,5 +72,6 @@ pi install npm:@pi-dstools/tts
 - `ds_fetch`：读取你提供的 HTTP 或 HTTPS 页面内容。
 - `ds_ocr`：识别本地 PDF、Word、PowerPoint 或图片文件中的文字。
 - `ds_tts`：将文字合成为语音，保存为本地 WAV 或 PCM 音频文件。
+- `ds_asr`：将本地 WAV 或 Ogg Opus 音频文件转写为文字。
 
 运行 `pi config` 可分别启用或禁用各个工具。
