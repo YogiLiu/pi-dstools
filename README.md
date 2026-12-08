@@ -5,9 +5,6 @@
 _Pi extensions powered by DeepSeek_
 
 [![Quality](https://img.shields.io/github/actions/workflow/status/YogiLiu/pi-dstools/quality.yml?branch=main&label=Quality&style=flat-square&logo=githubactions&logoColor=white)](https://github.com/YogiLiu/pi-dstools/actions/workflows/quality.yml)
-[![npm version (@pi-dstools/web)](https://img.shields.io/npm/v/%40pi-dstools%2Fweb?label=%40pi-dstools%2Fweb&style=flat-square&logo=npm&logoColor=white)](https://www.npmjs.com/package/@pi-dstools/web)
-[![npm version (@pi-dstools/search)](https://img.shields.io/npm/v/%40pi-dstools%2Fsearch?label=%40pi-dstools%2Fsearch&style=flat-square&logo=npm&logoColor=white)](https://www.npmjs.com/package/@pi-dstools/search)
-[![npm version (@pi-dstools/fetch)](https://img.shields.io/npm/v/%40pi-dstools%2Ffetch?label=%40pi-dstools%2Ffetch&style=flat-square&logo=npm&logoColor=white)](https://www.npmjs.com/package/@pi-dstools/fetch)
 [![License](https://img.shields.io/badge/License-BSD--3--Clause-blue?style=flat-square&logo=opensourceinitiative&logoColor=white)](LICENSE)
 
 English | [简体中文](README.zh-CN.md)
@@ -20,15 +17,15 @@ A collection of [Pi](https://pi.dev) packages backed by DeepSeek's APIs. Install
 
 ## Packages
 
-| Package                                           | What it adds                                    |
-| ------------------------------------------------- | ----------------------------------------------- |
-| [`@pi-dstools/full`](packages/full/README.md)     | All DeepSeek tools in one package               |
-| [`@pi-dstools/web`](packages/web/README.md)       | Web search and page fetching in one package     |
-| [`@pi-dstools/search`](packages/search/README.md) | Find current information, sources and citations |
-| [`@pi-dstools/fetch`](packages/fetch/README.md)   | Read the content of an HTTP or HTTPS page       |
-| [`@pi-dstools/ocr`](packages/ocr/README.md)       | Recognize text in local documents and images    |
-| [`@pi-dstools/tts`](packages/tts/README.md)       | Convert text into speech audio                  |
-| [`@pi-dstools/asr`](packages/asr/README.md)       | Transcribe local audio files into text          |
+| Package                                                                                                                                                                                                              | What it adds                                    |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
+| [![npm version (@pi-dstools/full)](https://img.shields.io/npm/v/%40pi-dstools%2Ffull?label=%40pi-dstools%2Ffull&style=flat-square&logo=npm&logoColor=white)](https://www.npmjs.com/package/@pi-dstools/full)         | All DeepSeek tools in one package               |
+| [![npm version (@pi-dstools/web)](https://img.shields.io/npm/v/%40pi-dstools%2Fweb?label=%40pi-dstools%2Fweb&style=flat-square&logo=npm&logoColor=white)](https://www.npmjs.com/package/@pi-dstools/web)             | Web search and page fetching in one package     |
+| [![npm version (@pi-dstools/search)](https://img.shields.io/npm/v/%40pi-dstools%2Fsearch?label=%40pi-dstools%2Fsearch&style=flat-square&logo=npm&logoColor=white)](https://www.npmjs.com/package/@pi-dstools/search) | Find current information, sources and citations |
+| [![npm version (@pi-dstools/fetch)](https://img.shields.io/npm/v/%40pi-dstools%2Ffetch?label=%40pi-dstools%2Ffetch&style=flat-square&logo=npm&logoColor=white)](https://www.npmjs.com/package/@pi-dstools/fetch)     | Read the content of an HTTP or HTTPS page       |
+| [![npm version (@pi-dstools/ocr)](https://img.shields.io/npm/v/%40pi-dstools%2Focr?label=%40pi-dstools%2Focr&style=flat-square&logo=npm&logoColor=white)](https://www.npmjs.com/package/@pi-dstools/ocr)             | Recognize text in local documents and images    |
+| [![npm version (@pi-dstools/tts)](https://img.shields.io/npm/v/%40pi-dstools%2Ftts?label=%40pi-dstools%2Ftts&style=flat-square&logo=npm&logoColor=white)](https://www.npmjs.com/package/@pi-dstools/tts)             | Convert text into speech audio                  |
+| [![npm version (@pi-dstools/asr)](https://img.shields.io/npm/v/%40pi-dstools%2Fasr?label=%40pi-dstools%2Fasr&style=flat-square&logo=npm&logoColor=white)](https://www.npmjs.com/package/@pi-dstools/asr)             | Transcribe local audio files into text          |
 
 ## Requirements
 
