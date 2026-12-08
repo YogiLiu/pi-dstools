@@ -1,6 +1,6 @@
 # @pi-dstools/full
 
-A [Pi package](https://pi.dev/packages) that installs `ds_search`, `ds_fetch`, and `ds_ocr` together, backed by DeepSeek's official [Search API](https://api-docs.deepseek.com/api/search.md), [Fetch API](https://api-docs.deepseek.com/api/fetch.md), and [OCR API](https://api-docs.deepseek.com/api/ocr.md).
+A [Pi package](https://pi.dev/packages) that installs `ds_search`, `ds_fetch`, `ds_ocr`, and `ds_tts` together, backed by DeepSeek's official [Search API](https://api-docs.deepseek.com/api/search.md), [Fetch API](https://api-docs.deepseek.com/api/fetch.md), [OCR API](https://api-docs.deepseek.com/api/ocr.md), and [TTS API](https://api-docs.deepseek.com/api/tts.md).
 
 ## Requirements
 
@@ -29,4 +29,4 @@ pi -e ./packages/full
 
 ## Usage
 
-Ask Pi to search the web, fetch an HTTP or HTTPS page, or recognize text in a local document or image. Run `pi config` to enable or disable each tool separately.
+Ask Pi to search the web, fetch an HTTP or HTTPS page, recognize text in a local document or image, or read text aloud. Run `pi config` to enable or disable each tool separately.

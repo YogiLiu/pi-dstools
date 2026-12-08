@@ -25,6 +25,7 @@ describe("Pi package manifest", () => {
       "@pi-dstools/fetch",
       "@pi-dstools/ocr",
       "@pi-dstools/search",
+      "@pi-dstools/tts",
     ]);
   });
 
@@ -33,6 +34,7 @@ describe("Pi package manifest", () => {
       "./extensions/search/index.ts",
       "./extensions/fetch/index.ts",
       "./extensions/ocr/index.ts",
+      "./extensions/tts/index.ts",
     ]);
     expect(manifest.pi.changelogPath).toBe("./CHANGELOG.md");
     for (const entry of manifest.pi.extensions) {

@@ -4,6 +4,7 @@ import { hostCast } from "../../deepseek/test/fixtures";
 import fetchExtension from "../extensions/fetch/index";
 import ocrExtension from "../extensions/ocr/index";
 import searchExtension from "../extensions/search/index";
+import ttsExtension from "../extensions/tts/index";
 
 function registersSearchThroughFullPackage() {
   const registerTool = vi.fn<(tool: unknown) => void>();
@@ -26,6 +27,13 @@ function registersOcrThroughFullPackage() {
   expect(registerTool).toHaveBeenCalledWith(expect.objectContaining({ name: "ds_ocr" }));
 }
 
+function registersTtsThroughFullPackage() {
+  const registerTool = vi.fn<(tool: unknown) => void>();
+  ttsExtension(hostCast({ registerTool }));
+  expect(registerTool).toHaveBeenCalledTimes(1);
+  expect(registerTool).toHaveBeenCalledWith(expect.objectContaining({ name: "ds_tts" }));
+}
+
 describe("full package Pi integration", () => {
   it(
     "registers ds_search through its own extension entry point",
@@ -33,4 +41,5 @@ describe("full package Pi integration", () => {
   );
   it("registers ds_fetch through its own extension entry point", registersFetchThroughFullPackage);
   it("registers ds_ocr through its own extension entry point", registersOcrThroughFullPackage);
+  it("registers ds_tts through its own extension entry point", registersTtsThroughFullPackage);
 });
