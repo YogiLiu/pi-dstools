@@ -5,9 +5,6 @@
 _由 DeepSeek 驱动的 Pi 扩展_
 
 [![Quality](https://img.shields.io/github/actions/workflow/status/YogiLiu/pi-dstools/quality.yml?branch=main&label=Quality&style=flat-square&logo=githubactions&logoColor=white)](https://github.com/YogiLiu/pi-dstools/actions/workflows/quality.yml)
-[![npm version (@pi-dstools/web)](https://img.shields.io/npm/v/%40pi-dstools%2Fweb?label=%40pi-dstools%2Fweb&style=flat-square&logo=npm&logoColor=white)](https://www.npmjs.com/package/@pi-dstools/web)
-[![npm version (@pi-dstools/search)](https://img.shields.io/npm/v/%40pi-dstools%2Fsearch?label=%40pi-dstools%2Fsearch&style=flat-square&logo=npm&logoColor=white)](https://www.npmjs.com/package/@pi-dstools/search)
-[![npm version (@pi-dstools/fetch)](https://img.shields.io/npm/v/%40pi-dstools%2Ffetch?label=%40pi-dstools%2Ffetch&style=flat-square&logo=npm&logoColor=white)](https://www.npmjs.com/package/@pi-dstools/fetch)
 [![License](https://img.shields.io/badge/License-BSD--3--Clause-blue?style=flat-square&logo=opensourceinitiative&logoColor=white)](LICENSE)
 
 [English](README.md) | 简体中文
@@ -20,15 +17,15 @@ _由 DeepSeek 驱动的 Pi 扩展_
 
 ## 软件包
 
-| 软件包                                            | 提供内容                       |
-| ------------------------------------------------- | ------------------------------ |
-| [`@pi-dstools/full`](packages/full/README.md)     | 一个包内提供全部 DeepSeek 工具 |
-| [`@pi-dstools/web`](packages/web/README.md)       | 一个包内提供网页搜索与页面抓取 |
-| [`@pi-dstools/search`](packages/search/README.md) | 查找最新信息、来源与引用       |
-| [`@pi-dstools/fetch`](packages/fetch/README.md)   | 读取 HTTP 或 HTTPS 页面的内容  |
-| [`@pi-dstools/ocr`](packages/ocr/README.md)       | 识别本地文档与图片中的文字     |
-| [`@pi-dstools/tts`](packages/tts/README.md)       | 将文字合成为语音音频           |
-| [`@pi-dstools/asr`](packages/asr/README.md)       | 将本地音频文件转写为文字       |
+| 软件包                                                                                                                                                                                                               | 提供内容                       |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------ |
+| [![npm version (@pi-dstools/full)](https://img.shields.io/npm/v/%40pi-dstools%2Ffull?label=%40pi-dstools%2Ffull&style=flat-square&logo=npm&logoColor=white)](https://www.npmjs.com/package/@pi-dstools/full)         | 一个包内提供全部 DeepSeek 工具 |
+| [![npm version (@pi-dstools/web)](https://img.shields.io/npm/v/%40pi-dstools%2Fweb?label=%40pi-dstools%2Fweb&style=flat-square&logo=npm&logoColor=white)](https://www.npmjs.com/package/@pi-dstools/web)             | 一个包内提供网页搜索与页面抓取 |
+| [![npm version (@pi-dstools/search)](https://img.shields.io/npm/v/%40pi-dstools%2Fsearch?label=%40pi-dstools%2Fsearch&style=flat-square&logo=npm&logoColor=white)](https://www.npmjs.com/package/@pi-dstools/search) | 查找最新信息、来源与引用       |
+| [![npm version (@pi-dstools/fetch)](https://img.shields.io/npm/v/%40pi-dstools%2Ffetch?label=%40pi-dstools%2Ffetch&style=flat-square&logo=npm&logoColor=white)](https://www.npmjs.com/package/@pi-dstools/fetch)     | 读取 HTTP 或 HTTPS 页面的内容  |
+| [![npm version (@pi-dstools/ocr)](https://img.shields.io/npm/v/%40pi-dstools%2Focr?label=%40pi-dstools%2Focr&style=flat-square&logo=npm&logoColor=white)](https://www.npmjs.com/package/@pi-dstools/ocr)             | 识别本地文档与图片中的文字     |
+| [![npm version (@pi-dstools/tts)](https://img.shields.io/npm/v/%40pi-dstools%2Ftts?label=%40pi-dstools%2Ftts&style=flat-square&logo=npm&logoColor=white)](https://www.npmjs.com/package/@pi-dstools/tts)             | 将文字合成为语音音频           |
+| [![npm version (@pi-dstools/asr)](https://img.shields.io/npm/v/%40pi-dstools%2Fasr?label=%40pi-dstools%2Fasr&style=flat-square&logo=npm&logoColor=white)](https://www.npmjs.com/package/@pi-dstools/asr)             | 将本地音频文件转写为文字       |
 
 ## 环境要求
 
