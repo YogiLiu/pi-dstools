@@ -1,5 +1,13 @@
 # @pi-dstools/web
 
+## 0.1.4
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @pi-dstools/fetch@0.1.4
+  - @pi-dstools/search@0.1.4
+
 ## 0.1.3
 
 ### Patch Changes
