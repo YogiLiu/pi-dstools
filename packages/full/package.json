@@ -1,6 +1,6 @@
 {
   "name": "@pi-dstools/full",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "All DeepSeek API tools for Pi coding agent",
   "keywords": [
     "asr",
