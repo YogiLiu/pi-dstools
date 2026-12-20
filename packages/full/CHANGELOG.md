@@ -1,5 +1,12 @@
 # @pi-dstools/full
 
+## 0.3.1
+
+### Patch Changes
+
+- Updated dependencies [[`70db43e`](https://github.com/YogiLiu/pi-dstools/commit/70db43ed3077b373d29074060bae5e4820b20b55)]:
+  - @pi-dstools/search@0.2.0
+
 ## 0.3.0
 
 ### Minor Changes
