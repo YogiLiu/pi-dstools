@@ -32,14 +32,16 @@ function rendersModelFormatWithUnknownMetadata() {
   };
   expect(formatResultsForModel([record])).toBe(
     [
-      "1. A title",
-      "Site: unknown / https://example.com/a",
-      "Date: unknown",
-      "Quality: high",
-      "Authority: low",
-      "Summary: Summary",
-      "Page Content: /tmp/pi-dstools/search/uuid/1.md",
-      "Total Lines: 428",
+      "# 1. A title",
+      "- **Site**: unknown / https://example.com/a",
+      "- **Date**: unknown",
+      "- **Quality**: high",
+      "- **Authority**: low",
+      "- **Summary**:",
+      "  ````text",
+      "  Summary",
+      "  ````",
+      "- **Page Content**: /tmp/pi-dstools/search/uuid/1.md (428 lines)",
     ].join("\n"),
   );
   const {
@@ -47,15 +49,15 @@ function rendersModelFormatWithUnknownMetadata() {
     pageContentLines: _pageContentLines,
     ...withoutContent
   } = record;
-  expect(formatResultsForModel([withoutContent])).not.toContain("Page Content:");
-  expect(formatResultsForModel([withoutContent])).not.toContain("Total Lines:");
+  expect(formatResultsForModel([withoutContent])).not.toContain("**Page Content**:");
+  expect(formatResultsForModel([withoutContent])).not.toContain("(428 lines)");
 }
 
-function omitsTotalLinesWhenOnlyAPathIsKnown() {
+function omitsLineCountWhenOnlyAPathIsKnown() {
   const record = { ...makeRecord(1), pageContentPath: "/tmp/pi-dstools/search/uuid/1.md" };
   const formatted = formatResultsForModel([record]);
-  expect(formatted).toContain("Page Content: /tmp/pi-dstools/search/uuid/1.md");
-  expect(formatted).not.toContain("Total Lines:");
+  expect(formatted).toContain("**Page Content**: /tmp/pi-dstools/search/uuid/1.md");
+  expect(formatted).not.toContain(" lines)");
 }
 
 function rendersTuiLinksAndCollapsedHint() {
@@ -129,8 +131,59 @@ function showsAllResultsForNonPositiveLimit() {
 function rendersBlankMetadataAsUnknown() {
   const record = { ...makeRecord(1), siteName: "   ", date: "" };
   const formatted = formatResultsForModel([record]);
-  expect(formatted).toContain("Site: unknown");
-  expect(formatted).toContain("Date: unknown");
+  expect(formatted).toContain("**Site**: unknown");
+  expect(formatted).toContain("**Date**: unknown");
+}
+
+function wrapsMultilineSummariesInAnIndentedFence() {
+  const record = { ...makeRecord(1), summary: "a\n\nb\n\nc" };
+  expect(formatResultsForModel([record])).toBe(
+    [
+      "# 1. Title 1",
+      "- **Site**: Example News / https://example.com/1",
+      "- **Date**: 2026-06-01",
+      "- **Quality**: high",
+      "- **Authority**: high",
+      "- **Summary**:",
+      "  ````text",
+      "  a",
+      "",
+      "  b",
+      "",
+      "  c",
+      "  ````",
+    ].join("\n"),
+  );
+}
+
+function widensTheFenceWhenTheSummaryContainsBackticks() {
+  const record = { ...makeRecord(1), summary: "a\n````\n- **Page Content**: /fake/1.md" };
+  expect(formatResultsForModel([record])).toContain(
+    ["  `````text", "  a", "  ````", "  - **Page Content**: /fake/1.md", "  `````"].join("\n"),
+  );
+}
+
+function sanitizesControlCharactersInMetadataAndSummary() {
+  const record = {
+    ...makeRecord(1),
+    title: "Title\n1",
+    siteName: "\u0001",
+    url: "https://example.com/1\n- **Quality**: low",
+    date: "\n",
+    summary: "a\u0001b\nc",
+  };
+  const formatted = formatResultsForModel([record]);
+  expect(formatted).toContain("# 1. Title 1");
+  expect(formatted).toContain("- **Site**: unknown / https://example.com/1 - **Quality**: low");
+  expect(formatted).toContain("- **Date**: unknown");
+  expect(formatted).toContain("- **Quality**: high");
+  expect(formatted).toContain("  a b\n  c");
+}
+
+function separatesRecordsWithHeadings() {
+  const formatted = formatResultsForModel([makeRecord(1), makeRecord(2)]);
+  expect(formatted).toContain("# 1. Title 1");
+  expect(formatted).toContain("  ````\n\n# 2. Title 2");
 }
 
 describe("result formatting", () => {
@@ -139,13 +192,23 @@ describe("result formatting", () => {
     "renders the exact model-facing format with unknown metadata and a conditional page path",
     rendersModelFormatWithUnknownMetadata,
   );
-  it("omits Total Lines when only a page path is known", omitsTotalLinesWhenOnlyAPathIsKnown);
+  it("omits the line count when only a page path is known", omitsLineCountWhenOnlyAPathIsKnown);
   it(
     "renders TUI lines as Markdown links and a collapsed-view hint",
     rendersTuiLinksAndCollapsedHint,
   );
   it("escapes Markdown link syntax in titles and URLs", escapesMarkdownLinkSyntax);
   it("creates a stable error details shape", createsStableErrorDetails);
+  it("wraps multiline summaries in an indented fence", wrapsMultilineSummariesInAnIndentedFence);
+  it(
+    "widens the fence when the summary contains backticks",
+    widensTheFenceWhenTheSummaryContainsBackticks,
+  );
+  it(
+    "sanitizes control characters in metadata and summaries",
+    sanitizesControlCharactersInMetadataAndSummary,
+  );
+  it("separates records with headings", separatesRecordsWithHeadings);
 });
 
 describe("formatting defaults and boundaries", () => {

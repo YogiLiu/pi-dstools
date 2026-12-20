@@ -20,8 +20,8 @@ async function writesNoFilesWithoutPageContent() {
   expect(mkdir).not.toHaveBeenCalled();
   expect(writeFile).not.toHaveBeenCalled();
   expect(prepared.details.results[0]?.pageContentPath).toBeUndefined();
-  expect(prepared.contentText).not.toContain("Page Content:");
-  expect(prepared.contentText).not.toContain("Total Lines:");
+  expect(prepared.contentText).not.toContain("**Page Content**:");
+  expect(prepared.contentText).not.toContain(" lines)");
   expect(prepared.structuredContent).toBe(response.results);
 }
 
@@ -50,9 +50,8 @@ async function writesOnlyNonEmptyPageContent() {
   expect(prepared.details.results[0]?.pageContentLines).toBe(4);
   expect(prepared.details.results[1]?.pageContentPath).toBeUndefined();
   expect(prepared.details.results[1]?.pageContentLines).toBeUndefined();
-  expect(prepared.contentText.match(/Page Content:/gu)).toHaveLength(1);
-  expect(prepared.contentText).toContain(`Page Content: ${join(dir, "1.md")}`);
-  expect(prepared.contentText).toContain("Total Lines: 4");
+  expect(prepared.contentText.match(/\*\*Page Content\*\*:/gu)).toHaveLength(1);
+  expect(prepared.contentText).toContain(`**Page Content**: ${join(dir, "1.md")} (4 lines)`);
   expect(prepared.structuredContent).toBe(response.results);
 }
 
@@ -107,8 +106,7 @@ async function writesUsingTheDefaultFileSystem() {
     expect(directory).toBe(join(tmpdir(), "pi-dstools", "search", searchId));
     const path = join(directory, "1.md");
     expect(prepared.details.results[0]?.pageContentPath).toBe(path);
-    expect(prepared.contentText).toContain(`Page Content: ${path}`);
-    expect(prepared.contentText).toContain("Total Lines: 1");
+    expect(prepared.contentText).toContain(`**Page Content**: ${path} (1 lines)`);
     await expect(readFile(path, "utf8")).resolves.toBe("# First page");
   } finally {
     await rm(directory, { recursive: true, force: true });

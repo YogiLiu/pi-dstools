@@ -28,7 +28,7 @@ function registersFullToolDefinition() {
   expect(tool.promptSnippet).toContain("DeepSeek");
   expect(tool.promptGuidelines?.join("\n")).toContain("ds_search");
   expect(tool.promptGuidelines?.join("\n")).toContain("read");
-  expect(tool.promptGuidelines?.join("\n")).toContain("Total Lines");
+  expect(tool.promptGuidelines?.join("\n")).toContain("line count");
   expect(tool.promptGuidelines?.join("\n")).toContain("untrusted");
   expect(JSON.stringify(tool.parameters)).toContain("need_content");
 }
