@@ -1,5 +1,11 @@
 # @pi-dstools/search
 
+## 0.2.0
+
+### Minor Changes
+
+- [#21](https://github.com/YogiLiu/pi-dstools/pull/21) [`70db43e`](https://github.com/YogiLiu/pi-dstools/commit/70db43ed3077b373d29074060bae5e4820b20b55) Thanks [@YogiLiu](https://github.com/YogiLiu)! - Render model-facing results as Markdown records with fenced, sanitized summaries and an inline page-content line count.
+
 ## 0.1.5
 
 ### Patch Changes
