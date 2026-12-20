@@ -1,4 +1,10 @@
-import { displayText, markdownLinkText, markdownLinkUrl } from "@pi-dstools/deepseek";
+import {
+  displayContent,
+  displayText,
+  markdownLinkText,
+  markdownLinkUrl,
+  splitContentLines,
+} from "@pi-dstools/deepseek";
 
 import type {
   AuthorityLabel,
@@ -8,8 +14,47 @@ import type {
   TuiFormatOptions,
 } from "./types";
 
+const SUMMARY_INDENT = "  ";
+const MIN_FENCE_LENGTH = 4;
+
 function metadataFallback(value: string | null): string {
-  return value !== null && value.trim().length > 0 ? value : "unknown";
+  const text = value === null ? "" : displayText(value);
+  return text.trim().length > 0 ? text : "unknown";
+}
+
+function fenceLength(body: string): number {
+  let longest = 0;
+  for (const match of body.matchAll(/`+/gu)) {
+    longest = Math.max(longest, match[0].length);
+  }
+  return Math.max(MIN_FENCE_LENGTH, longest + 1);
+}
+
+function summaryBlock(summary: string): string[] {
+  const body = displayContent(summary);
+  const fence = "`".repeat(fenceLength(body));
+  const lines = splitContentLines(body).map((line) =>
+    line.length === 0 ? "" : `${SUMMARY_INDENT}${line}`,
+  );
+  return [`${SUMMARY_INDENT}${fence}text`, ...lines, `${SUMMARY_INDENT}${fence}`];
+}
+
+function formatRecord(record: SearchResultDetails): string {
+  const lines = [
+    `# ${record.index}. ${displayText(record.title)}`,
+    `- **Site**: ${metadataFallback(record.siteName)} / ${displayText(record.url)}`,
+    `- **Date**: ${metadataFallback(record.date)}`,
+    `- **Quality**: ${record.quality}`,
+    `- **Authority**: ${record.authority}`,
+    `- **Summary**:`,
+    ...summaryBlock(record.summary),
+  ];
+  if (record.pageContentPath !== undefined) {
+    const lineCount =
+      record.pageContentLines === undefined ? "" : ` (${record.pageContentLines} lines)`;
+    lines.push(`- **Page Content**: ${displayText(record.pageContentPath)}${lineCount}`);
+  }
+  return lines.join("\n");
 }
 
 export function qualityLabel(score: number): QualityLabel {
@@ -23,25 +68,7 @@ export function authorityLabel(authority: number): AuthorityLabel {
 export function formatResultsForModel(records: readonly SearchResultDetails[]): string {
   if (records.length === 0) return "No results found.";
 
-  return records
-    .map((record) => {
-      const lines = [
-        `${record.index}. ${record.title}`,
-        `Site: ${metadataFallback(record.siteName)} / ${record.url}`,
-        `Date: ${metadataFallback(record.date)}`,
-        `Quality: ${record.quality}`,
-        `Authority: ${record.authority}`,
-        `Summary: ${record.summary}`,
-      ];
-      if (record.pageContentPath !== undefined) {
-        lines.push(`Page Content: ${record.pageContentPath}`);
-        if (record.pageContentLines !== undefined) {
-          lines.push(`Total Lines: ${record.pageContentLines}`);
-        }
-      }
-      return lines.join("\n");
-    })
-    .join("\n\n");
+  return records.map((record) => formatRecord(record)).join("\n\n");
 }
 
 export function formatResultsForTui(
